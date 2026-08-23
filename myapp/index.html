@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta
+      name="description"
+      content="TypeFlow - Modern typing practice application"
+    />
+
+    <title>TypeFlow — Typing Practice</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              inter: ["Inter", "sans-serif"],
+            },
+
+            colors: {
+              typeflow: {
+                bg: "#090b11",
+                sidebar: "#0d1018",
+                card: "#10131c",
+                cardLight: "#141823",
+                border: "#1b202d",
+                blue: "#638cff",
+                purple: "#7650cf",
+                green: "#3ee2a0",
+                muted: "#71809c",
+                text: "#e8edf7",
+              },
+            },
+
+            boxShadow: {
+              glow: "0 0 35px rgba(99, 140, 255, 0.16)",
+              purpleGlow: "0 0 35px rgba(118, 80, 207, 0.18)",
+            },
+
+            keyframes: {
+              pulseBlue: {
+                "0%, 100%": {
+                  boxShadow: "0 0 0 0 rgba(99,140,255,0)",
+                },
+                "50%": {
+                  boxShadow: "0 0 0 8px rgba(99,140,255,0.08)",
+                },
+              },
+
+              float: {
+                "0%, 100%": {
+                  transform: "translateY(0px)",
+                },
+                "50%": {
+                  transform: "translateY(-5px)",
+                },
+              },
+
+              blink: {
+                "0%, 45%": {
+                  opacity: "1",
+                },
+                "46%, 100%": {
+                  opacity: "0",
+                },
+              },
+
+              slideIn: {
+                from: {
+                  opacity: "0",
+                  transform: "translateY(10px)",
+                },
+                to: {
+                  opacity: "1",
+                  transform: "translateY(0)",
+                },
+              },
+            },
+
+            animation: {
+              pulseBlue: "pulseBlue 2s infinite",
+              float: "float 4s ease-in-out infinite",
+              blink: "blink 1s infinite",
+              slideIn: "slideIn 0.45s ease-out forwards",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
